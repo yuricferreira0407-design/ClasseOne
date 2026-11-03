@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Financeiro | Gestão ADM Reforço</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="financeiro" data-title="Financeiro" data-subtitle="Mensalidades, pagamentos e atrasos">
+  <main id="conteudo">
+    <div class="toolbar">
+      <div class="seletor"><button id="mesAnt" aria-label="Mês anterior">‹</button><strong id="mesTitulo"></strong><button id="mesProx" aria-label="Próximo mês">›</button></div>
+      <button class="btn btn-claro" id="btnHoje">Mês atual</button>
+      <span class="espaco"></span>
+      <button class="btn btn-claro" id="btnGerar">⚙️ Gerar mensalidades do mês</button>
+      <button class="btn btn-primario" id="btnNova">+ Nova cobrança</button>
+    </div>
+    <div class="grid stats" id="resumo"></div>
+    <div class="toolbar">
+      <div class="busca"><input class="input" id="busca" placeholder="Pesquisar aluno ou responsável..."></div>
+      <select class="select" id="filtroStatus"><option value="">Todas as situações</option><option value="pendente">A receber</option><option value="atrasado">Atrasadas</option><option value="pago">Pagas</option><option value="cancelado">Canceladas</option></select>
+    </div>
+    <section class="card">
+      <div class="tabela-wrap"><table>
+        <thead><tr><th>Aluno</th><th>Descrição</th><th>Vencimento</th><th class="num">Valor</th><th>Situação</th><th>Pagamento</th><th></th></tr></thead>
+        <tbody id="corpo"></tbody>
+      </table></div>
+    </section>
+  </main>
+
+  <!-- Receber -->
+  <div class="modal" id="mReceber"><div class="modal-card estreito">
+    <div class="modal-topo"><h2>Registrar pagamento</h2><button class="modal-fechar" data-fechar aria-label="Fechar">&times;</button></div>
+    <form id="formReceber" novalidate>
+      <div class="modal-corpo"><div id="erroReceber" class="msg-erro" hidden></div>
+        <p id="receberInfo" style="margin-bottom:14px"></p>
+        <div class="form-grid">
+          <div class="campo"><label for="rData">Data do pagamento</label><input class="input" id="rData" type="date" required></div>
+          <div class="campo"><label for="rValor">Valor recebido (R$)</label><input class="input" id="rValor" type="number" min="0" step="0.01" required></div>
+          <div class="campo inteiro"><label for="rForma">Forma de pagamento</label><select class="select" id="rForma"></select></div>
+          <div class="campo inteiro"><label for="rObs">Observação</label><input class="input" id="rObs" maxlength="300"></div>
+        </div>
+      </div>
+      <div class="modal-rodape"><button type="button" class="btn btn-claro" data-fechar>Cancelar</button><button type="submit" class="btn btn-verde">Confirmar pagamento</button></div>
+    </form>
+  </div></div>
+
+  <!-- Cobrança (nova / editar) -->
+  <div class="modal" id="mCobranca"><div class="modal-card estreito">
+    <div class="modal-topo"><h2 id="cobrancaTitulo">Nova cobrança</h2><button class="modal-fechar" data-fechar aria-label="Fechar">&times;</button></div>
+    <form id="formCobranca" novalidate>
+      <div class="modal-corpo"><div id="erroCobranca" class="msg-erro" hidden></div>
+        <div class="form-grid">
+          <div class="campo inteiro" id="campoAluno"><label for="cAluno">Aluno *</label><select class="select" id="cAluno" required></select></div>
+          <div class="campo"><label for="cComp">Competência *</label><input class="input" id="cComp" type="month" required></div>
+          <div class="campo"><label for="cDesc">Descrição</label><input class="input" id="cDesc" maxlength="80" placeholder="Mensalidade"></div>
+          <div class="campo"><label for="cValor">Valor (R$) *</label><input class="input" id="cValor" type="number" min="0" step="0.01" required></div>
+          <div class="campo"><label for="cVenc">Vencimento *</label><input class="input" id="cVenc" type="date" required></div>
+          <div class="campo inteiro"><label for="cObs">Observação</label><input class="input" id="cObs" maxlength="300"></div>
+        </div>
+      </div>
+      <div class="modal-rodape"><button type="button" class="btn btn-claro" data-fechar>Cancelar</button><button type="submit" class="btn btn-primario">Salvar</button></div>
+    </form>
+  </div></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/financeiro.js"></script>
+</body>
+</html>

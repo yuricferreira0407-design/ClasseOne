@@ -1,0 +1,16 @@
+{
+  "name": "gestao-adm-reforco",
+  "version": "2.0.0",
+  "description": "Sistema de gestão administrativa e financeira para escolas de reforço escolar",
+  "main": "server.js",
+  "private": true,
+  "engines": { "node": ">=22.5.0" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alunos | Gestão ADM Reforço</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="alunos" data-title="Alunos" data-subtitle="Cadastro e acompanhamento dos alunos do reforço">
+  <main id="conteudo">
+    <div class="toolbar">
+      <div class="busca"><input class="input" id="busca" placeholder="Pesquisar por aluno, responsável ou série..."></div>
+      <select class="select" id="filtroStatus"><option value="">Todos os alunos</option><option value="ativo" selected>Somente ativos</option><option value="inativo">Somente inativos</option></select>
+      <button class="btn btn-primario" id="btnNovo">+ Novo aluno</button>
+    </div>
+    <section class="card">
+      <div class="card-titulo"><h2>Lista de alunos</h2><small id="contagem"></small></div>
+      <div class="tabela-wrap"><table>
+        <thead><tr><th>Aluno</th><th>Responsável</th><th>Dias e horário</th><th class="num">Mensalidade</th><th>Venc.</th><th>Situação</th><th></th></tr></thead>
+        <tbody id="corpo"></tbody>
+      </table></div>
+    </section>
+  </main>
+
+  <!-- Cadastro / edição -->
+  <div class="modal" id="mAluno"><div class="modal-card largo">
+    <div class="modal-topo"><h2 id="tituloForm">Novo aluno</h2><button class="modal-fechar" data-fechar aria-label="Fechar">&times;</button></div>
+    <form id="formAluno" novalidate>
+      <div class="modal-corpo">
+        <div id="erroForm" class="msg-erro" hidden></div>
+        <div class="form-grid">
+          <div class="form-secao">Dados do aluno</div>
+          <div class="campo inteiro"><label for="nome_completo">Nome completo *</label><input class="input" id="nome_completo" maxlength="120" required></div>
+          <div class="campo"><label for="data_nascimento">Data de nascimento</label><input class="input" id="data_nascimento" type="date"></div>
+          <div class="campo"><label for="telefone">Telefone do aluno</label><input class="input" id="telefone" inputmode="tel" placeholder="(00) 00000-0000"></div>
+          <div class="campo"><label for="serie">Série / ano</label><input class="input" id="serie" maxlength="60" placeholder="Ex.: 5º ano"></div>
+          <div class="campo"><label for="disciplinas">Disciplinas</label><input class="input" id="disciplinas" maxlength="200" placeholder="Ex.: Matemática, Português"></div>
+
+          <div class="form-secao">Responsável</div>
+          <div class="campo"><label for="responsavel_nome">Nome do responsável *</label><input class="input" id="responsavel_nome" maxlength="120" required></div>
+          <div class="campo"><label for="responsavel_telefone">Telefone / WhatsApp *</label><input class="input" id="responsavel_telefone" inputmode="tel" placeholder="(00) 00000-0000" required></div>
+          <div class="campo"><label for="responsavel_email">E-mail</label><input class="input" id="responsavel_email" type="email" maxlength="120"></div>
+          <div class="campo"><label for="responsavel_cpf">CPF</label><input class="input" id="responsavel_cpf" maxlength="20" placeholder="Usado no contrato"></div>
+
+          <div class="form-secao">Financeiro</div>
+          <div class="campo"><label for="valor_mensalidade">Valor da mensalidade (R$) *</label><input class="input" id="valor_mensalidade" type="number" min="0" step="0.01" required></div>
+          <div class="campo"><label for="dia_vencimento">Dia de vencimento *</label><input class="input" id="dia_vencimento" type="number" min="1" max="31" required></div>
+
+          <div class="form-secao">Aulas</div>
+          <div class="campo inteiro"><label>Dias da semana</label>
+            <div class="dias" id="dias">
+              <label><input type="checkbox" value="seg"><span>Seg</span></label><label><input type="checkbox" value="ter"><span>Ter</span></label>
+              <label><input type="checkbox" value="qua"><span>Qua</span></label><label><input type="checkbox" value="qui"><span>Qui</span></label>
+              <label><input type="checkbox" value="sex"><span>Sex</span></label><label><input type="checkbox" value="sab"><span>Sáb</span></label>
+            </div></div>
+          <div class="campo"><label for="periodo">Período</label><select class="select" id="periodo"><option value="">—</option><option value="manha">Manhã</option><option value="tarde">Tarde</option><option value="noite">Noite</option></select></div>
+          <div class="campo"></div>
+          <div class="campo"><label for="horario_inicio">Início</label><input class="input" id="horario_inicio" type="time"></div>
+          <div class="campo"><label for="horario_fim">Término</label><input class="input" id="horario_fim" type="time"></div>
+          <div class="campo inteiro"><label for="observacoes">Observações</label><textarea class="textarea" id="observacoes" maxlength="1000"></textarea></div>
+        </div>
+      </div>
+      <div class="modal-rodape"><button type="button" class="btn btn-claro" data-fechar>Cancelar</button><button type="submit" class="btn btn-primario" id="btnSalvar">Salvar aluno</button></div>
+    </form>
+  </div></div>
+
+  <!-- Ficha -->
+  <div class="modal" id="mFicha"><div class="modal-card largo">
+    <div class="modal-topo"><h2 id="fichaTitulo">Aluno</h2><button class="modal-fechar" data-fechar aria-label="Fechar">&times;</button></div>
+    <div class="modal-corpo" id="fichaCorpo"></div>
+    <div class="modal-rodape"><button class="btn btn-claro" data-fechar>Fechar</button><button class="btn btn-primario" id="fichaEditar">Editar aluno</button></div>
+  </div></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/alunos.js"></script>
+</body>
+</html>

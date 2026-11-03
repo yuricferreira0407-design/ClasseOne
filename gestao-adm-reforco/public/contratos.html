@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contratos | Gestão ADM Reforço</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contratos" data-title="Contratos" data-subtitle="Contratos de prestação de serviço dos alunos">
+  <main id="conteudo">
+    <div class="toolbar">
+      <div class="busca"><input class="input" id="busca" placeholder="Pesquisar por aluno, responsável ou número..."></div>
+      <select class="select" id="filtroStatus"><option value="">Todos os contratos</option><option value="ativo" selected>Ativos</option><option value="encerrado">Encerrados</option><option value="cancelado">Cancelados</option></select>
+      <button class="btn btn-primario" id="btnNovo">+ Novo contrato</button>
+    </div>
+    <section class="card"><div class="tabela-wrap"><table>
+      <thead><tr><th>Nº</th><th>Aluno</th><th>Vigência</th><th class="num">Valor mensal</th><th>Venc.</th><th>Situação</th><th></th></tr></thead>
+      <tbody id="corpo"></tbody></table></div></section>
+  </main>
+
+  <div class="modal" id="mContrato"><div class="modal-card">
+    <div class="modal-topo"><h2 id="tituloForm">Novo contrato</h2><button class="modal-fechar" data-fechar aria-label="Fechar">&times;</button></div>
+    <form id="formContrato" novalidate>
+      <div class="modal-corpo"><div id="erroForm" class="msg-erro" hidden></div>
+        <div class="form-grid">
+          <div class="campo inteiro"><label for="aluno_id">Aluno *</label><select class="select" id="aluno_id" required></select></div>
+          <div class="campo"><label for="data_inicio">Início *</label><input class="input" id="data_inicio" type="date" required></div>
+          <div class="campo"><label for="data_fim">Término</label><input class="input" id="data_fim" type="date"><small>Deixe em branco se não houver data final.</small></div>
+          <div class="campo"><label for="valor_mensal">Valor mensal (R$) *</label><input class="input" id="valor_mensal" type="number" min="0" step="0.01" required></div>
+          <div class="campo"><label for="dia_vencimento">Dia de vencimento *</label><input class="input" id="dia_vencimento" type="number" min="1" max="31" required></div>
+          <div class="campo inteiro"><label for="observacoes">Observações / condições especiais</label><textarea class="textarea" id="observacoes" maxlength="1000"></textarea></div>
+        </div></div>
+      <div class="modal-rodape"><button type="button" class="btn btn-claro" data-fechar>Cancelar</button><button type="submit" class="btn btn-primario" id="btnSalvar">Salvar contrato</button></div>
+    </form>
+  </div></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/contratos.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Gestão ADM Reforço</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="index" data-title="Dashboard" data-subtitle="Visão geral da administração">
+  <main id="conteudo">
+    <div class="card-titulo"><div><h2 id="saudacao" style="font-size:24px">Olá! 👋</h2><small id="subSaudacao">Carregando resumo...</small></div></div>
+    <div class="grid stats" id="stats"></div>
+    <div class="grid dois">
+      <section class="card"><div class="card-titulo"><h2>Recebimentos dos últimos 6 meses</h2>
+        <div class="legenda"><span><i style="background:#cbd5e1"></i>Previsto</span><span><i style="background:var(--verde)"></i>Recebido</span></div></div>
+        <div class="grafico" id="grafico"></div></section>
+      <section class="card"><div class="card-titulo"><h2>Aulas de hoje</h2><a class="btn btn-claro btn-pequeno" href="agenda.html">Abrir agenda</a></div><ul class="lista" id="aulasHoje"></ul></section>
+    </div>
+    <div class="grid dois">
+      <section class="card"><div class="card-titulo"><h2>Próximos vencimentos</h2><a class="btn btn-claro btn-pequeno" href="financeiro.html">Ver financeiro</a></div><ul class="lista" id="proximos"></ul></section>
+      <section class="card"><div class="card-titulo"><h2>Inadimplência</h2><a class="btn btn-claro btn-pequeno" href="relatorios.html">Relatório</a></div><ul class="lista" id="inadimplentes"></ul></section>
+    </div>
+    <section class="card" id="cardAniversario" hidden><div class="card-titulo"><h2>🎂 Aniversariantes do mês</h2></div><ul class="lista" id="aniversariantes"></ul></section>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

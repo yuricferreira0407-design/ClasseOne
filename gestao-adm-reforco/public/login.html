@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar | Gestão ADM Reforço</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-pagina">
+  <div class="login-card">
+    <div class="brand-logo">$</div>
+    <h1>Gestão ADM Reforço</h1>
+    <p>Entre para acessar o painel administrativo</p>
+    <form id="formLogin" novalidate>
+      <div id="erro" class="msg-erro" hidden></div>
+      <div class="campo"><label for="usuario">Usuário</label><input class="input" id="usuario" autocomplete="username" autofocus required></div>
+      <div class="campo"><label for="senha">Senha</label><input class="input" id="senha" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-primario" id="entrar" type="submit">Entrar</button>
+    </form>
+  </div>
+  <script src="js/login.js"></script>
+</body>
+</html>

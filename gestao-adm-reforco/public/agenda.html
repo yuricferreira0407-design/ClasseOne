@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenda | Gestão ADM Reforço</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="agenda" data-title="Agenda" data-subtitle="Aulas da semana">
+  <main id="conteudo">
+    <div class="toolbar">
+      <div class="seletor"><button id="semAnt" aria-label="Semana anterior">‹</button><strong id="semTitulo"></strong><button id="semProx" aria-label="Próxima semana">›</button></div>
+      <button class="btn btn-claro" id="btnHoje">Esta semana</button>
+      <span class="espaco"></span>
+      <button class="btn btn-claro" id="btnGerar">⚙️ Gerar aulas da semana</button>
+      <button class="btn btn-primario" id="btnNova">+ Nova aula</button>
+    </div>
+    <div class="semana" id="semana"></div>
+  </main>
+
+  <div class="modal" id="mAula"><div class="modal-card estreito">
+    <div class="modal-topo"><h2 id="tituloAula">Nova aula</h2><button class="modal-fechar" data-fechar aria-label="Fechar">&times;</button></div>
+    <form id="formAula" novalidate>
+      <div class="modal-corpo"><div id="erroAula" class="msg-erro" hidden></div>
+        <div class="form-grid">
+          <div class="campo inteiro"><label for="aluno_id">Aluno *</label><select class="select" id="aluno_id" required></select></div>
+          <div class="campo inteiro"><label for="data_aula">Data *</label><input class="input" id="data_aula" type="date" required></div>
+          <div class="campo"><label for="horario_inicio">Início *</label><input class="input" id="horario_inicio" type="time" required></div>
+          <div class="campo"><label for="horario_fim">Término *</label><input class="input" id="horario_fim" type="time" required></div>
+          <div class="campo inteiro"><label for="tipo_aula">Disciplina / tipo de aula</label><input class="input" id="tipo_aula" maxlength="100"></div>
+          <div class="campo inteiro"><label for="observacao">Observação</label><input class="input" id="observacao" maxlength="300"></div>
+          <div class="campo inteiro" id="blocoStatus" hidden><label>Situação da aula</label><div class="toolbar" style="margin:0" id="botoesStatus"></div></div>
+        </div>
+      </div>
+      <div class="modal-rodape"><button type="button" class="btn btn-claro" id="btnExcluir" style="color:var(--vermelho);margin-right:auto" hidden>Excluir</button>
+        <button type="button" class="btn btn-claro" data-fechar>Cancelar</button><button type="submit" class="btn btn-primario">Salvar</button></div>
+    </form>
+  </div></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/agenda.js"></script>
+</body>
+</html>

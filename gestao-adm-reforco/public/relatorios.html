@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relatórios | Gestão ADM Reforço</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="relatorios" data-title="Relatórios" data-subtitle="Consulte, imprima em PDF ou exporte para Excel">
+  <main id="conteudo">
+    <div class="toolbar">
+      <div class="campo"><label for="tipo">Relatório</label>
+        <select class="select" id="tipo">
+          <option value="financeiro">Financeiro (por mês)</option><option value="mensalidades">Mensalidades</option>
+          <option value="pagamentos">Pagamentos recebidos</option><option value="alunos">Alunos</option><option value="inadimplencia">Inadimplência</option>
+        </select></div>
+      <div class="campo" id="blocoInicio"><label for="inicio">De</label><input class="input curto" id="inicio" type="date"></div>
+      <div class="campo" id="blocoFim"><label for="fim">Até</label><input class="input curto" id="fim" type="date"></div>
+      <div class="campo" id="blocoStatus" hidden><label for="status">Situação</label><select class="select" id="status"></select></div>
+      <div class="campo"><label>&nbsp;</label><button class="btn btn-primario" id="btnGerar">Gerar relatório</button></div>
+      <span class="espaco"></span>
+      <div class="campo"><label>&nbsp;</label><div style="display:flex;gap:8px"><button class="btn btn-claro" id="btnExcel" disabled>📗 Exportar Excel</button><button class="btn btn-claro" id="btnPdf" disabled>📄 Imprimir / PDF</button></div></div>
+    </div>
+    <section class="card" id="resultado"><div class="vazio"><b>Escolha um relatório</b>Defina o período e clique em “Gerar relatório”.</div></section>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/xlsx.js"></script>
+  <script src="js/relatorios.js"></script>
+</body>
+</html>
