@@ -122,6 +122,28 @@
     try { return await fn(); } catch (e) { toast(e.message, 'erro'); return undefined; } finally { if (botao) botao.disabled = false; }
   }
 
+  // ---------- tema (modo escuro/claro) ----------
+  const THEME_KEY = 'gestao_theme';
+  function atualizarIconeTema(tema) {
+    const btn = document.getElementById('btnTema');
+    if (btn) btn.textContent = tema === 'dark' ? '☀️' : '🌙';
+  }
+  function aplicarTema(tema) {
+    document.documentElement.setAttribute('data-theme', tema);
+    localStorage.setItem(THEME_KEY, tema);
+    atualizarIconeTema(tema);
+  }
+  function initTema() {
+    const salvo = localStorage.getItem(THEME_KEY);
+    if (salvo) return aplicarTema(salvo);
+    const pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    aplicarTema(pref);
+  }
+  function toggleTema() {
+    const atual = document.documentElement.getAttribute('data-theme') || 'light';
+    aplicarTema(atual === 'dark' ? 'light' : 'dark');
+  }
+
   // ---------- estrutura da página (menu lateral + cabeçalho) ----------
   function montarEstrutura(usuario) {
     const pagina = document.body.dataset.page;
@@ -140,8 +162,9 @@
           <button class="hamb" id="hamb" aria-label="Abrir menu">☰</button>
           <div><h1>${esc(document.body.dataset.title)}</h1><p>${esc(document.body.dataset.subtitle || '')}</p></div>
           <div class="user-chip"><span class="avatar">${esc(iniciais(usuario.nome))}</span><div><strong>${esc(usuario.nome)}</strong><small>@${esc(usuario.usuario)}</small></div></div>
-        </header>
-        <div class="content" id="slot"></div>
+            <button class="btn-tema" id="btnTema" aria-label="Alternar tema" title="Alternar modo escuro/claro">🌙</button>
+          </header>
+          <div class="content" id="slot"></div>
       </div>`;
     document.body.prepend(layout);
     layout.querySelector('#slot').appendChild(conteudo);
@@ -149,6 +172,7 @@
       conteudo.insertAdjacentHTML('afterbegin', '<div class="alerta">⚠️ <span>Você ainda está usando a senha padrão. <a href="configuracoes.html">Altere agora em Configurações</a>.</span></div>');
     }
     document.getElementById('btnSair').addEventListener('click', sair);
+    document.getElementById('btnTema').addEventListener('click', toggleTema);
     const alternar = () => document.body.classList.toggle('menu-aberto');
     document.getElementById('hamb').addEventListener('click', alternar);
     document.getElementById('overlay').addEventListener('click', alternar);
@@ -156,10 +180,12 @@
 
   /** Toda tela interna chama G.iniciar(async (usuario) => { ... }) */
   async function iniciar(fn) {
+    initTema();
     if (!token()) { location.href = 'login.html'; return; }
     let usuario;
     try { usuario = await api('/auth/me'); } catch { return; }
     montarEstrutura(usuario);
+    atualizarIconeTema(document.documentElement.getAttribute('data-theme') || 'light');
     api('/configuracoes').then((c) => { G.config = c; const n = document.getElementById('nomeEscola'); if (n) n.textContent = c.escola_nome; }).catch(() => {});
     try { await fn(usuario); } catch (e) { toast(e.message, 'erro'); console.error(e); }
   }
@@ -169,6 +195,7 @@
     diasTexto, PERIODOS, FORMAS, DIAS_NOMES, badge, telefoneMascara, whatsapp, debounce, toast, abrirModal, fecharModal, confirmar,
     executar, config: {},
     TOKEN_KEY: TOKEN,
+    aplicarTema, initTema, toggleTema,
   };
   window.G = G;
 })();

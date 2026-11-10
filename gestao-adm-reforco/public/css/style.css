@@ -1,6 +1,7 @@
 /* ==========================================================
    GESTÃO ADM REFORÇO — estilo único do sistema
 ========================================================== */
+
 :root {
   --azul-900: #0f172a;
   --azul-800: #111827;
@@ -20,6 +21,128 @@
   --cinza:    #475569; --cinza-bg: #e2e8f0;
   --raio: 14px;
   --sombra: 0 1px 2px rgba(15,23,42,.05), 0 4px 14px rgba(15,23,42,.05);
+}
+
+/* ============ MODO ESCURO ============ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fundo:    #0f172a;
+    --texto:    #f1f5f9;
+    --suave:    #94a3b8;
+    --borda:    #1e293b;
+    --branco:   #1e293b;
+    --azul-50:  #0c1a3a;
+    --azul-100: #1e3a5f;
+    --verde-bg: #052e16;
+    --amarelo-bg: #3a2606;
+    --vermelho-bg: #3a0c0c;
+    --cinza-bg: #1e293b;
+    --sombra: 0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.4);
+  }
+}
+
+/* Classe manual para toggle (prioridade sobre media query) */
+[data-theme="dark"] {
+  --fundo:    #0f172a;
+  --texto:    #f1f5f9;
+  --suave:    #94a3b8;
+  --borda:    #1e293b;
+  --branco:   #1e293b;
+  --azul-50:  #0c1a3a;
+  --azul-100: #1e3a5f;
+  --verde-bg: #052e16;
+  --amarelo-bg: #3a2606;
+  --vermelho-bg: #3a0c0c;
+  --cinza-bg: #1e293b;
+  --sombra: 0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.4);
+}
+
+[data-theme="light"] {
+  --fundo:    #f4f7fb;
+  --texto:    #172033;
+  --suave:    #64748b;
+  --borda:    #e2e8f0;
+  --branco:   #ffffff;
+  --azul-50:  #eff6ff;
+  --azul-100: #dbeafe;
+  --verde-bg: #dcfce7;
+  --amarelo-bg: #fef3c7;
+  --vermelho-bg: #fee2e2;
+  --cinza-bg: #e2e8f0;
+  --sombra: 0 1px 2px rgba(15,23,42,.05), 0 4px 14px rgba(15,23,42,.05);
+}
+
+/* ===== Correções específicas modo escuro ===== */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    /* Agenda: dias da semana mais legíveis */
+    .dia-topo { background: #1e293b; border-color: #334155; }
+    .dia-topo strong { color: #e2e8f0; }
+    .dia-topo span { color: #94a3b8; }
+    .dia-col.hoje .dia-topo { background: #1e3a5f; }
+
+    /* Relatórios: labels do resumo (Previsto, Recebido, etc.) */
+    .resumo-rel small { color: #cbd5e1; }
+    .resumo-rel .verde small { color: #86efac; }
+    .resumo-rel .amarelo small { color: #fde047; }
+    .resumo-rel .vermelho small { color: #fca5a5; }
+
+    /* Configurações: labels dos campos */
+    .campo label { color: #e2e8f0; }
+    .campo small { color: #94a3b8; }
+
+    /* Tabelas: cabeçalho */
+    th { color: #94a3b8; }
+    td { border-color: #1e293b; }
+    tbody tr:hover { background: #1e293b; }
+    tfoot td { background: #1e293b; border-color: #334155; }
+  }
+}
+
+[data-theme="dark"] {
+  /* Agenda: dias da semana mais legíveis */
+  .dia-topo { background: #1e293b; border-color: #334155; }
+  .dia-topo strong { color: #e2e8f0; }
+  .dia-topo span { color: #94a3b8; }
+  .dia-col.hoje .dia-topo { background: #1e3a5f; }
+
+  /* Relatórios: caixas do resumo (Previsto, Recebido, A receber, Em atraso) */
+  .resumo-rel div { background: #1e293b; border-color: #334155; }
+  .resumo-rel small { color: #cbd5e1; }
+  .resumo-rel strong { color: #f1f5f9; }
+  .resumo-rel .verde small { color: #86efac; }
+  .resumo-rel .verde strong { color: #86efac; }
+  .resumo-rel .amarelo small { color: #fde047; }
+  .resumo-rel .amarelo strong { color: #fde047; }
+  .resumo-rel .vermelho small { color: #fca5a5; }
+  .resumo-rel .vermelho strong { color: #fca5a5; }
+
+  /* Configurações: labels dos campos */
+  .campo label { color: #e2e8f0; }
+  .campo small { color: #94a3b8; }
+
+  /* Tabelas: cabeçalho */
+  th { color: #94a3b8; }
+  td { border-color: #1e293b; }
+  tbody tr:hover { background: #1e293b; }
+  tfoot td { background: #1e293b; border-color: #334155; }
+}
+
+/* Botão de tema */
+.btn-tema {
+  width: 40px; height: 40px;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  transition: .15s;
+}
+.btn-tema:hover {
+  background: var(--azul-50);
+  border-color: var(--azul-100);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -211,10 +334,14 @@ tfoot td { font-weight: 700; border-top: 2px solid var(--borda); border-bottom: 
 .login-pagina { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: radial-gradient(circle at 20% 10%, #1e3a8a, var(--azul-900) 60%); }
 .login-card { background: #fff; width: 100%; max-width: 400px; border-radius: 20px; padding: 36px 32px; box-shadow: 0 30px 70px rgba(0,0,0,.4); }
 .login-card .brand-logo { margin: 0 auto 14px; width: 56px; height: 56px; color: #fff; font-size: 28px; }
-.login-card h1 { text-align: center; font-size: 22px; }
-.login-card > p { text-align: center; color: var(--suave); margin: 4px 0 24px; font-size: 14px; }
+.login-card h1 { text-align: center; font-size: 22px; color: #172033; }
+.login-card > p { text-align: center; color: #475569; margin: 4px 0 24px; font-size: 14px; }
 .login-card form { display: flex; flex-direction: column; gap: 16px; }
 .login-card .btn { padding: 12px; font-size: 15px; }
+.login-card .input { background: #fff; border-color: #cbd5e1; color: #000; }
+.login-card .input:focus { border-color: var(--azul-500); box-shadow: 0 0 0 3px rgba(59,130,246,.18); }
+.login-card .campo label { color: #000 !important; }
+.login-card .campo small { color: #475569 !important; }
 
 /* relatórios */
 .resumo-rel { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
